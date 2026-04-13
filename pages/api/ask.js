@@ -21,14 +21,14 @@ const handler = async (req, res) => {
               - Provide the corrected version of the question after "Q:".
               - Every single element (The Q, the A sentence, and each bullet point) MUST be on its own NEW LINE.
               - NO conversational filler.
-              - TOTAL LENGTH must not exceed 70 words.
 
             3. OUTPUT STYLE:
             Q: [The Corrected Technical Question]
             A: [2-sentence concise technical definition]
             * [Key Point 1: 1-sentence explaining a core concept]
             * [Key Point 2: 1-sentence explaining a core concept]
-            * [Key Point 3: 1-sentence explaining a core concept]`
+            * [Key Point 3: 1-sentence explaining a core concept]
+            * [Code Example]`
         },
         { role: "user", content: prompt }
       ],

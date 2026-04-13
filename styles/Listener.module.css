@@ -1,40 +1,86 @@
 .container {
   display: flex;
-  justify-content: center;
-  padding: 20px 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 1.5rem 0 2rem;
+  background: #0f0f0f;
 }
 
+.caption {
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #f59e0b;
+  opacity: 0.45;
+  margin-bottom: 4px;
+}
+
+/* ── Idle ── */
 .btn {
-  padding: 14px 28px;
-  border-radius: 12px;
-  border: 1px solid #e5e7eb;
-  background: #ffffff;
-  color: #374151;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 0.95rem;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-  transition: all 0.2s ease;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  padding: 10px 24px;
+  border-radius: 4px;
+  border: 1px solid #f59e0b;
+  background: transparent;
+  color: #f59e0b;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  outline: none;
 }
 
 .btn:hover {
-  background: #f3f4f6;
-  transform: translateY(-1px);
+  background: rgba(245, 158, 11, 0.08);
 }
 
+/* ── Active ── */
 .activeBtn {
   composes: btn;
-  background: #111827;
-  color: #ffffff;
-  border-color: #111827;
-  animation: subtlePulse 2s infinite;
+  background: #f59e0b;
+  color: #0f0f0f;
 }
 
-@keyframes subtlePulse {
-  0% { box-shadow: 0 0 0 0px rgba(59, 130, 246, 0.4); }
-  70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
-  100% { box-shadow: 0 0 0 0px rgba(59, 130, 246, 0); }
+.activeBtn:hover {
+  background: #fbbf24;
+}
+
+.activeBtn::before {
+  content: '';
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0f0f0f;
+  flex-shrink: 0;
+  animation: termPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes termPulse {
+  0%, 100% { opacity: 1;   transform: scale(1);   }
+  50%       { opacity: 0.2; transform: scale(0.55); }
+}
+
+/* ── Live caption ── */
+.liveCaption {
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 11px;
+  color: #f59e0b;
+  letter-spacing: 0.04em;
+  min-height: 18px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.liveCaptionVisible {
+  composes: liveCaption;
+  opacity: 0.65;
+  transform: translateY(0);
 }
